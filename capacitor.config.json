@@ -1,0 +1,6 @@
+{
+  "appId": "com.samstechhouse.samsludo",
+  "appName": "Sam’s Ludo",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
