@@ -1,6 +1,9 @@
 {
-  "appId": "com.samstechhouse.samsludo",
-  "appName": "Sam’s Ludo",
+  "appId": "com.samstechhouse.originalludo",
+  "appName": "Original Ludo 2027",
   "webDir": "www",
-  "server": { "androidScheme": "https" }
+  "backgroundColor": "#000000",
+  "android": {
+    "allowMixedContent": false
+  }
 }

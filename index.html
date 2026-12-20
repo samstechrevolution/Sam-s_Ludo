@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sam’s Ludo</title>
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<title>Original Ludo 2027</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#0b2c2c">
 <style>
 :root{--felt:#12403f;--felt2:#0b2c2c;--ivory:#f6efe0;--brass:#d9a441;--ink:#1c1a17}
@@ -96,27 +96,38 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #bar,#pw{width:100%;max-width:560px;margin:0 auto;padding:6px 10px}
 #wrap{position:relative;width:min(100vw,calc(100vh - 230px));width:min(100vw,calc(100dvh - 230px))}
 #act{position:absolute;left:10%;right:10%;bottom:8%;z-index:5}
-#splash{position:fixed;inset:0;z-index:100;background:#0b0b0b;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s}
-#splash .b1,#splash .b2{position:absolute;width:170%;left:-35%;height:22%;transform:rotate(-16deg)}
-#splash .b1{top:12%;background:#ffd400}
-#splash .b2{bottom:10%;background:#e10600}
-#splash .plate{position:relative;background:#0b0b0b;border:4px solid #ffd400;border-radius:22px;padding:26px 34px;text-align:center;box-shadow:10px 10px 0 #e10600;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
-#splash svg{width:84px;display:block;margin:0 auto 10px}
-#splash .name{font:900 2rem/1.05 system-ui,sans-serif;color:#ffd400;letter-spacing:.04em}
-#splash .name b{color:#fff}
-#splash .tag{margin-top:10px;color:#e10600;font-weight:700;letter-spacing:.3em;font-size:.72rem}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
+#splash{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 40%,#2a0a08,#000 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;transition:opacity .6s}
+#splash .orbs{--u:min(1vh,1.9vw);display:flex;flex-direction:column;align-items:center}
+#splash .orb{position:relative;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:calc(var(--u)*-3.4);animation:sm-drop .95s cubic-bezier(.2,1.35,.4,1) both;box-shadow:0 0 calc(var(--u)*3) #e1060055}
+#splash .orb:first-child{margin-top:0}
+#splash .orb::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#e10600,#ffd400,#0b0b0b,#e10600,#ffd400,#0b0b0b,#e10600);animation:sm-spin 9s linear infinite}
+#splash .orb:nth-child(even)::before{animation-direction:reverse;animation-duration:12s}
+#splash .orb .in{position:relative;width:84%;height:84%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#splash .o1{width:calc(var(--u)*17);height:calc(var(--u)*17);animation-delay:.05s}#splash .o1 .in{background:radial-gradient(circle at 35% 30%,#ffd400,#ff9a00 45%,#e10600)}
+#splash .o2{width:calc(var(--u)*27);height:calc(var(--u)*27);animation-delay:.3s}#splash .o2 .in{background:radial-gradient(circle,#1d1d1d,#000);font:900 calc(var(--u)*3.4)/1.05 system-ui,sans-serif;color:#ffd400;letter-spacing:.04em}#splash .o2 b{color:#fff}
+#splash .o3{width:calc(var(--u)*15);height:calc(var(--u)*15);animation-delay:.55s}#splash .o3 .in{background:radial-gradient(circle at 40% 30%,#ff3b2f,#e10600 60%,#7a0300);font:800 calc(var(--u)*2)/1 system-ui,sans-serif;color:#ffd400;letter-spacing:.22em;padding-left:.22em}
+#splash .o4{width:calc(var(--u)*24);height:calc(var(--u)*24);animation-delay:.8s}#splash .o4 .in{background:linear-gradient(155deg,#ffd400,#e10600 55%,#0b0b0b);font:italic 800 calc(var(--u)*2.6)/1.15 Georgia,serif;color:#fff;text-shadow:0 calc(var(--u)*.3) 0 #000}
+#splash .o1 svg{width:60%}
+@keyframes sm-drop{from{transform:translateY(-110vh) scale(.6);opacity:0}}
+@keyframes sm-spin{to{transform:rotate(360deg)}}
+#splash .tip{position:relative;margin-top:calc(min(1vh,1.9vw)*3);color:#ffd400;opacity:.7;font:700 .8rem system-ui,sans-serif;letter-spacing:.1em}
 </style></head><body>
 
 <div id="bgfx"><video id="bgv" autoplay muted loop playsinline><source src="fond.mp4" type="video/mp4"></video></div>
 <div id="ntoast"></div>
-<div id="splash"><div class="b1"></div><div class="b2"></div>
-<div class="plate"><svg viewBox="0 0 120 110"><polygon points="60,6 114,52 98,52 98,104 22,104 22,52 6,52" fill="#ffd400" stroke="#e10600" stroke-width="4" stroke-linejoin="round"/><rect x="47" y="64" width="26" height="40" fill="#0b0b0b"/><circle cx="60" cy="38" r="8" fill="#e10600"/></svg>
-<div class="name">SAM’S<br><b>TECH HOUSE</b></div><div class="tag">PRÉSENTE</div></div></div>
+<div id="splash">
+ <div class="orbs">
+  <div class="orb o1"><div class="in"><svg viewBox="0 0 120 110"><polygon points="60,6 114,52 98,52 98,104 22,104 22,52 6,52" fill="#0b0b0b" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="47" y="64" width="26" height="40" fill="#ffd400"/><circle cx="60" cy="38" r="8" fill="#e10600"/></svg></div></div>
+  <div class="orb o2"><div class="in"><span>SAM’S</span><b>TECH HOUSE</b></div></div>
+  <div class="orb o3"><div class="in">PRÉSENTE</div></div>
+  <div class="orb o4"><div class="in"><span>Original Ludo</span><span>2027</span></div></div>
+ </div>
+ <div class="tip">touche pour continuer</div>
+</div>
 
 <div id="home">
 <div class="logo"><i style="background:#d64545"></i><i style="background:#3f9c5a"></i><i style="background:#3b79c9"></i><i style="background:#f0c23b"></i></div>
-<h1>Sam’s Ludo</h1><p class="s">Double dé, prison, rachat et pouvoirs</p>
+<h1>Original Ludo <span style="color:var(--brass)">2027</span></h1><p class="s">Double dé, prison, rachat et pouvoirs</p>
 <div class="card" id="resume" hidden>Une partie est en cours. Continuer ?<div class="row"><button class="pri" onclick="resume()">Continuer</button><button class="alt" onclick="clearGame();showMenu()">Abandonner</button></div></div>
 <button class="pri big" onclick="showMenu('classic')">Mode classique</button>
 <button class="pri big" onclick="showMenu('double')">Double challenge</button>
@@ -192,7 +203,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <li>Effacer les données de l’application ou du navigateur efface aussi la sauvegarde.</li>
 </ul></details>
 <details><summary>Conditions d’utilisation</summary><ul>
-<li>Sam’s Ludo est un jeu de divertissement édité par Sam’s Tech House. En jouant, tu acceptes ces conditions.</li>
+<li>Original Ludo 2027 est un jeu de divertissement édité par Sam’s Tech House. En jouant, tu acceptes ces conditions.</li>
 <li>Le jeu est fourni « tel quel », sans garantie de fonctionnement continu ni d’absence d’erreurs. Sam’s Tech House n’est pas responsable d’une perte de sauvegarde ni d’un dommage lié à son utilisation.</li>
 <li>Les Mawaba sont une monnaie virtuelle : elles n’ont aucune valeur réelle et ne sont ni échangeables ni remboursables.</li>
 <li>Le jeu peut contenir de la publicité et proposer des achats intégrés, par exemple pour obtenir des Mawaba. Les achats éventuels sont définitifs, dans la limite de ce que la loi et la boutique d’applications permettent.</li>
@@ -1120,7 +1131,7 @@ function quit(){
  if(G)G.over=true;
  showMenu();
 }
-(()=>{const sp=$('#splash'),end=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)};sp.onclick=end;setTimeout(end,2600)})();
+(()=>{const sp=$('#splash'),end=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)};sp.onclick=end;setTimeout(end,3800)})();
 if(typeof navigator!=='undefined'&&navigator.serviceWorker&&/^https?:/.test(location.protocol)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('online',()=>checkNet().then(avLabels));window.addEventListener('offline',()=>{NET=false;avLabels()})}
 (function(){

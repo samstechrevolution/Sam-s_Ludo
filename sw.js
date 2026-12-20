@@ -1,24 +1,15 @@
-// Sam's Ludo — mode hors ligne pour la version web (GitHub Pages)
-// À mettre à côté de index.html. Change le numéro de version à chaque mise à jour du jeu.
-const V = 'sams-ludo-v4';
-const FILES = ['./', 'index.html', 'icon-192.png', 'confidentialite.html',
-  'sons/capture_1.wav','sons/capture_2.wav','sons/capture_3.wav','sons/capture_4.wav','sons/capture_5.wav',
-  'sons/double_six.wav',
-  'sons/moquerie_1.wav','sons/moquerie_2.wav','sons/moquerie_3.wav','sons/moquerie_4.wav','sons/moquerie_5.wav',
-  'sons/six_1.wav','sons/six_2.wav','sons/victoire_1.wav','sons/victoire_2.wav'];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(V).then((c) => Promise.all(FILES.map((f) => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
+// Service worker simple : toujours la version la plus récente si on est en ligne, sinon la copie gardée.
+// Pour forcer une mise à jour chez tout le monde, change le numéro de version ci-dessous.
+const CACHE = 'ludo-v1';
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', (e) => {
-  const r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return; // les appels externes (classement, test de connexion) ne sont pas touchés
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(r)
-      .then((res) => { const cp = res.clone(); caches.open(V).then((c) => c.put(r, cp)).catch(() => {}); return res; })
-      .catch(() => caches.match(r).then((m) => m || caches.match('index.html')))
+    fetch(e.request).then(r => { if (r.status === 200) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; })
+      .catch(() => caches.match(e.request))
   );
 });
