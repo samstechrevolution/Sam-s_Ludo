@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Règles du jeu · Original Ludo 2027</title>
+<style>
+:root{--r:#e10600;--y:#ffd400;--k:#0b0b0b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a0a08,#000 70%) fixed;color:#f3efe4;font:16px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 18px 60px}
+h1{color:var(--y);font-size:1.8rem;line-height:1.2;margin:8px 0 4px}
+h2{color:var(--y);font-size:1.15rem;margin:28px 0 6px;border-bottom:2px solid var(--r);padding-bottom:4px}
+a{color:var(--y)}.maj{opacity:.7;font-size:.9rem}
+.note{background:#ffffff12;border:1px solid #ffd40044;border-radius:12px;padding:10px 14px}
+li{margin:4px 0}.sig{text-align:center;font-weight:800;color:var(--y);margin-top:30px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #ffffff33;padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--y)}
+</style></head><body><main>
+<h1>Règles du jeu</h1>
+<p class="maj">Original Ludo 2027 · Dernière mise à jour : 20 décembre 2026</p>
+<div class="note">Amène tes 4 pions de ta base jusqu’au centre du plateau avant tes adversaires !</div>
+
+<h2>But</h2>
+<p>Le premier joueur qui fait arriver ses <b>4 pions</b> au centre gagne.</p>
+
+<h2>Les dés</h2>
+<ul><li>On lance <b>deux dés</b>. Avec un <b>6</b>, tu sors un pion de ta base sur ta case de départ, ou tu <b>rachètes</b> un pion prisonnier.</li>
+<li>Les deux dés doivent être joués quand c’est possible, et un même pion peut jouer les deux, l’un après l’autre.</li>
+<li>Un seul dé est joué si l’autre est impossible : pion bloqué, rachat sans autre pion à avancer, arrivée exacte.</li>
+<li><b>Double 6</b> : tu rejoues. Au 3<sup>e</sup> double 6 de suite, la main passe.</li></ul>
+
+<h2>Le parcours</h2>
+<p>Le parcours fait 51 cases de circuit, puis 5 cases dans ta colonne de couleur, puis l’arrivée.</p>
+
+<h2>Capture, barrage et prison</h2>
+<ul><li><b>Capture</b> : un pion qui s’arrête sur la case d’un seul pion adverse le capture. Le pion capturé devient gris et part en prison dans ta base. Traverser une case ne capture pas.</li>
+<li><b>Barrage</b> : deux pions ou plus de la même couleur sur une case forment un barrage que personne ne peut ni dépasser ni occuper. Un barrage sur la case de départ d’un adversaire l’empêche de sortir. Si tous les pions restants d’un adversaire sont coincés par ton barrage, tu dois le défaire.</li>
+<li><b>Prison</b> : un pion prisonnier revient dans sa base grâce à un 6 (rachat).</li></ul>
+
+<h2>Comment jouer</h2>
+<ul><li>Touche les dés au centre pour les lancer. La base qui clignote indique à qui c’est de jouer.</li>
+<li>Les pions qui peuvent bouger brillent. Touche un pion : s’il n’a qu’une destination, il y va ; sinon des ronds dorés montrent les cases possibles.</li>
+<li>S’il n’y a qu’un seul coup possible, il se joue tout seul. S’il n’y en a aucun, la main passe.</li></ul>
+
+<h2>Les modes</h2>
+<ul><li><b>Mode classique</b> : chacun joue une couleur. Partie rapide contre l’IA (sans connexion), ou mode amis de 2 à 4 joueurs sur le même téléphone (sans connexion).</li>
+<li><b>Aventure</b> : 10 niveaux avec un boss de plus en plus fort (connexion Internet requise).</li>
+<li><b>Double challenge</b> : chaque joueur contrôle deux couleurs opposées (Rouge + Jaune, ou Vert + Bleu) et chaque dé peut servir à n’importe lequel de ses 8 pions. La partie s’arrête dès que les 4 pions d’une même couleur sont arrivés. Faire arriver les derniers pions de ses deux couleurs avec ses deux dés est une <b>double victoire</b>. Un pion qui s’arrête sur un pion d’une autre couleur du même joueur le capture : celui-ci retourne directement dans sa base, sans prison et sans Mawaba.</li></ul>
+
+<h2>Les pouvoirs</h2>
+<ul><li><b>Hirameki</b> (10 Mawaba) : entoure en or les pions du meilleur coup.</li>
+<li><b>Yūrei</b> (30 Mawaba) : rend un pion invisible pendant environ deux tours, il ne peut pas être capturé.</li>
+<li><b>Modori</b> (50 Mawaba) : ce tour‑ci, un pion de ton choix peut reculer. L’autre dé se joue en avant.</li>
+<li><b>Shōkan</b> (100 Mawaba) : avant de lancer, tu choisis les deux dés que tu veux jouer.</li>
+<li><b>Kaiki</b> (100 Mawaba) : quand un adversaire va gagner, son bouton s’allume dans la barre des pouvoirs. Si tu le touches, la victoire est annulée : la partie revient à la situation d’avant son dernier lancer, c’est à toi de jouer, puis la partie reprend dans l’ordre normal.</li></ul>
+
+<h2>Mawaba et boutique</h2>
+<p>Les Mawaba sont la monnaie du jeu : <b>10 par capture</b> et <b>30 par boss battu</b>. Contre l’IA, ton solde est conservé d’une partie à l’autre. Elles n’ont aucune valeur réelle.</p>
+<p>Le bouton ＋ à côté de ton solde ouvre la boutique : paquets de Mawaba et packs avec des pouvoirs, achetables avec de l’argent réel via Google Play. Tu peux aussi tout obtenir en regardant des vidéos facultatives : six récompenses par jour (50 Mawaba, puis un pouvoir chacune) et une vidéo à tout moment pour 50 Mawaba. Un pouvoir acheté dans un pack se range dans ton inventaire (« ×3 ») et s’utilise sans dépenser de Mawaba.</p>
+
+<h2>Légendes</h2>
+<p>Les joueurs qui ont battu le boss du niveau 10 apparaissent dans le classement public des Légendes, avec leur nombre de victoires. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+<h2>Sauvegarde</h2>
+<p>La partie est sauvegardée au début de chaque tour sur ton appareil. Tu peux aussi créer un <b>code de sauvegarde</b> pour retrouver ta progression sur un autre téléphone. Effacer les données de l’application efface la sauvegarde.</p>
+
+<h2>Fair‑play</h2>
+<p>Pas de triche ni de version modifiée. Voir les <a href="conditions.html">conditions d’utilisation</a>.</p>
+<p class="maj" style="text-align:center">© Original Ludo 2027 · Sam’s Tech House</p>
+<p class="sig">by Sam's_Tech_House🔥</p>
+</main></body></html>
