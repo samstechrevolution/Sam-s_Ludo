@@ -120,6 +120,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @keyframes sm-spin{to{transform:rotate(360deg)}}
 #splash .tip{position:relative;margin-top:calc(min(1vh,1.9vw)*3);padding:14px 26px;border-radius:14px;background:linear-gradient(90deg,#e10600,#ffd400);color:#000;font:900 1rem system-ui,sans-serif;letter-spacing:.06em;animation:sm-pulse 1.4s ease-in-out infinite}
 @keyframes sm-pulse{50%{transform:scale(1.06);opacity:.85}}
+/* ---- Interface stable : aucune hauteur ne dépend du texte affiché ---- */
+#game{justify-content:flex-start}
+#bar{flex:none;height:52px;margin:0 2px;overflow:hidden;contain:layout}
+#bar>span{display:flex;align-items:center;gap:6px;min-width:0}
+#bar>span:first-child{flex:1 1 auto}
+#bar>span:last-child{flex:none}
+#coins{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#bar button{flex:none;white-space:nowrap;padding:8px 10px;font-size:.9rem}
+#coins{font-size:.9rem}
+#stage{flex:none;contain:layout;transform:translateZ(0)}
+#pw{flex:none;height:96px;overflow:hidden;align-items:stretch;contain:layout}
+#pw button{height:100%;min-width:0}
+.pwb span,.pwb small{white-space:nowrap;overflow:hidden;max-width:100%}
+/* ---- Fond animé plus léger et isolé du reste ---- */
+#bgfx{contain:strict;transform:translateZ(0)}
+.bo,.bo::before{will-change:transform;backface-visibility:hidden}
+#bgfx.dim .bo::before{animation-duration:70s}
 </style></head><body>
 
 <div id="bgfx"><div class="bo b1"></div><div class="bo b2"></div><div class="bo b3"></div></div>
@@ -447,7 +464,7 @@ function startGame(cfg,opt={},st=null){
     tour:0,rej:0,n:0,logs:[],cfg,opt,over:false,d:[0,0],best:null};
  if(st){G.tour=st.tour;G.n=st.n;G.js.forEach((j,k)=>{const a=st.js[k];j.coins=a.coins*(st.eco?1:10);j.recul=a.recul;j.d6=a.d6;j.force=a.force||null;if(a.inv)j.inv=a.inv.slice();j.pions.forEach((p,i)=>{[p.pos,p.inv,p.by]=a.pions[i]})})}
  else{const h=G.js.find(j=>!j.ia);h.coins=opt.coins||0;if(opt.wallet)h.inv=(load().inv||[0,0,0,0,0]).slice()}
- hideMenus();$('#game').hidden=false;
+ if(st&&opt.wallet){const h=G.js.find(j=>!j.ia),d=load();if(h){h.coins=d.coins||0;h.inv=(d.inv||h.inv).slice()}}hideMenus();$('#game').hidden=false;fitGame(true);
  buildBoard();if(st)next(cur().ia);else beginTurn();
  musicStart();musicBtn();
 }
@@ -603,11 +620,39 @@ function play(c){
 function render(){
  layout();
  const j=cur(),on=!j.ia&&(G.phase=='roll'||G.phase=='choose');
- const cj0=G.phase=='edo'&&G.edoEl&&G.edoEl.length?G.js[G.edoEl[0]]:j;
+ const hw=G.opt&&G.opt.wallet?G.js.find(x=>!x.ia):null;const cj0=G.phase=='edo'&&G.edoEl&&G.edoEl.length?G.js[G.edoEl[0]]:(hw||j);
  const en=k=>k==4?!!(G.phase=='edo'&&G.edoEl&&G.edoEl.length==1):on&&(can(j,k)||(k==1&&G.mode=='invis'))&&(k!=3||G.phase=='roll');
  $('#pw').innerHTML=POW.map(([t,c,col,ic],k)=>`<button class="alt pwb" ${en(k)?'':'disabled'} onclick="power(${k})"><svg viewBox="0 0 24 24" style="color:${col}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${t}</span><small>${cj0.inv&&cj0.inv[k]>0?'×'+cj0.inv[k]:c+' Mawaba'}</small></button>`).join('');
- const cj=G.phase=='edo'&&G.edoEl&&G.edoEl.length?G.js[G.edoEl[0]]:j;$('#coins').textContent=`${cj.nom} · ${cj.coins} Mawaba`;
+ const cj=cj0;$('#coins').textContent=`${cj.nom} · ${cj.coins} Mawaba`;persistWallet();
 }
+/* Les Mawaba sont enregistrés à chaque changement (capture, pouvoir, achat) et quand l'appli passe en arrière-plan */
+function persistWallet(){
+ try{
+  if(!G||G.over||!G.opt||!G.opt.wallet)return;
+  const h=G.js.find(x=>!x.ia);if(!h)return;
+  const d=load();
+  if(d.coins===h.coins&&JSON.stringify(d.inv||[])===JSON.stringify(h.inv))return;
+  d.coins=h.coins;d.inv=h.inv.slice();save(d);
+ }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persistWallet()});
+addEventListener('pagehide',persistWallet);
+
+/* Plateau à taille entière et position fixe : il ne bouge plus d'un pixel entre deux tours */
+let fitW=0,fitH=0;
+function fitGame(force){
+ const g=$('#game');if(!g||g.hidden)return;
+ const iw=innerWidth,ih=innerHeight;
+ if(!force&&iw===fitW&&ih===fitH)return;
+ fitW=iw;fitH=ih;
+ const w=Math.max(200,Math.floor(Math.min(iw,ih-230)));
+ $('#wrap').style.width=w+'px';
+ const free=Math.max(0,ih-(52+w+96));
+ g.style.paddingTop='calc(env(safe-area-inset-top) + '+Math.floor(free/2)+'px)';
+}
+addEventListener('resize',()=>fitGame());
+addEventListener('orientationchange',()=>setTimeout(()=>fitGame(true),300));
+
 function finish(w){
  G.over=true;marks();clearGame();musicStop();const ws=G.winSeats||[];let m=w.seats&&w.seats.length>1?(ws.length>1?`DOUBLE VICTOIRE avec ${ws.map(x=>CN[x]).join(' et ')} !`:`${w.nom} gagne avec ${CN[ws[0]]} !`):`${w.nom} gagne la partie !`;
  if(G.opt.av){
@@ -615,7 +660,7 @@ function finish(w){
   if(!w.ia){const top=lv>=10;d[K]=Math.min(lv+1,10);d.coins=ce+GAIN_BOSS;m+=top?(G.opt.dbl?' Boss du niveau 10 vaincu ! +30 Mawaba.':' Boss du niveau 10 vaincu : tu entres dans les Légendes ! +30 Mawaba.'):` Niveau ${d[K]} atteint, +30 Mawaba.`;if(top&&!G.opt.dbl){d.legendWins=(d.legendWins||0)+1;legendAdd()}}
   else{d.coins=ce;m+=' Réessaie ce niveau.'}
   save(d);
- }else if(G.opt.wallet){const d=load(),h=G.js.find(x=>!x.ia);d.coins=h.coins;d.inv=h.inv.slice();save(d)}
+ }else if(G.opt.wallet){const d=load(),h=G.js.find(x=>!x.ia);d.coins=h.coins;d.inv=h.inv.slice();save(d);m+=` Solde conservé : ${h.coins} Mawaba.`}
  banner(G.opt.mode=='amis'?`Félicitations, ${CN[w.id]} !`:G.opt.mode=='double'?`Félicitations, ${w.nom} ! `+m:(w.ia?'':'Félicitations ! ')+m,w.ia?3000:4200);
  const g0=G,fin=()=>{if(G===g0)act(btn(G.opt.av?(w.ia?'Réessayer':'Niveau suivant'):'Rejouer',()=>G.opt.av?needNet(()=>launch(G.opt.dbl?'avd':'av',G.opt.seats)):startGame(G.cfg,G.opt),'pri'),btn('Menu',showMenu,'alt'))};
  if(w.ia){defeat();fin()}else{celebrate();setTimeout(fin,4300)}
