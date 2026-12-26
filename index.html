@@ -23,6 +23,7 @@ button:disabled{opacity:.4}
 .chip i{width:10px;height:10px;border-radius:50%}
 #bd{width:100%;height:auto;display:block;border-radius:10px}
 .pc{transition:transform .35s ease,opacity .3s}
+#bd.nt .pc{transition:none!important}
 .pc.pr .bd{stroke-dasharray:4 3}
 #pw button{padding:9px 1px;font-size:.64rem;line-height:1.3}
 .hand{fill:none;stroke:#d9a441;stroke-width:5;pointer-events:none}
@@ -423,13 +424,15 @@ function boardSVG(){
  return s;
 }
 function buildBoard(){
- const sv=$('#bd');sv.innerHTML=boardSVG();
+ const sv=$('#bd');sv.innerHTML=boardSVG();sv.classList.add('nt');
  G.js.forEach((j,k)=>j.pions.forEach((p,i)=>{
   const g=document.createElementNS(NS,'g');g.setAttribute('class','pc');
   g.innerHTML=figBody(p.j);
   g.onclick=()=>pick(k,i);sv.append(g);p.el=g;
  }));
  initDice(sv);
+ layout();void sv.getBoundingClientRect();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>sv.classList.remove('nt')));
 }
 function xy(p,i){
  const q=p.j;
@@ -439,16 +442,23 @@ function xy(p,i){
  if(p.pos<ARR){const[c,r]=HC[q][p.pos-NR];return[c+.5,r+.5]}
  const o=[[-.7,0],[0,-.7],[.7,0],[0,.7]][q];return[7.5+o[0],7.5+o[1]];
 }
+let STK=0;
 function layout(){
- const seen={};
+ /* Empilement stable : l'ordre sur une case dépend de l'arrivée (le dernier arrivé se met au-dessus).
+    Un pion qui ne bouge pas ne se décale donc plus quand un autre pion passe sur sa case. */
+ const cells={},items=[];
  G.js.forEach(j=>j.pions.forEach((p,i)=>{
-  let[x,y]=xy(p,i);
-  const k=x+','+y,n=seen[k]=(seen[k]||0)+1;
-  if(!p.base&&n>1){x+=(n-1)*.2;y-=(n-1)*.2}
+  const[x,y]=xy(p,i),k=x+','+y;
+  if(p._k!==k){p._k=k;p._s=++STK}
+  (cells[k]=cells[k]||[]).push(p);items.push([p,x,y]);
+ }));
+ for(const k in cells)cells[k].sort((a,b)=>a._s-b._s).forEach((p,r)=>{p._r=r});
+ items.forEach(([p,x,y])=>{
+  if(!p.base&&p._r>0){x+=p._r*.2;y-=p._r*.2}
   p.el.style.transform=`translate(${x*40}px,${y*40}px)`;
   p.el.style.opacity=p.inv>0?.4:1;
   p.el.classList.toggle('pr',p.prison);const ci=p.el.firstChild;ci.style.fill=p.prison?'#8d8d8d':'';ci.style.stroke=p.prison?COL[p.j]:'';
- }));
+ });
 }
 let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>{t.style.opacity=0},1600)}
@@ -463,7 +473,7 @@ function startGame(cfg,opt={},st=null){
  G={js:cfg.map((c,i)=>({nom:c.nom,id:(c.seats||[c.seat])[0],seats:c.seats||[c.seat],ia:!!c.ia,niv:c.niv||0,pions:(c.seats||[c.seat]).flatMap(s=>[0,1,2,3].map(()=>new Pion(s))),coins:0,recul:false,d6:false,avis:false,inv:[0,0,0,0,0]})),
     tour:0,rej:0,n:0,logs:[],cfg,opt,over:false,d:[0,0],best:null};
  if(st){G.tour=st.tour;G.n=st.n;G.js.forEach((j,k)=>{const a=st.js[k];j.coins=a.coins*(st.eco?1:10);j.recul=a.recul;j.d6=a.d6;j.force=a.force||null;if(a.inv)j.inv=a.inv.slice();j.pions.forEach((p,i)=>{[p.pos,p.inv,p.by]=a.pions[i]})})}
- else{const h=G.js.find(j=>!j.ia);h.coins=opt.coins||0;if(opt.wallet)h.inv=(load().inv||[0,0,0,0,0]).slice()}
+ else{const h=G.js.find(j=>!j.ia);if(opt.wallet){const d=load();h.coins=d.coins||0;h.inv=(d.inv||[0,0,0,0,0]).slice();opt.coins=h.coins}else h.coins=opt.coins||0}
  if(st&&opt.wallet){const h=G.js.find(j=>!j.ia),d=load();if(h){h.coins=d.coins||0;h.inv=(d.inv||h.inv).slice()}}hideMenus();$('#game').hidden=false;fitGame(true);
  buildBoard();if(st)next(cur().ia);else beginTurn();
  musicStart();musicBtn();
