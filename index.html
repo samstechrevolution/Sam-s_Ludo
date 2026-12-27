@@ -4,17 +4,17 @@
 <title>Original Ludo 2027</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="theme-color" content="#0b2c2c">
+<meta name="theme-color" content="#0b0b0b">
 <style>
-:root{--felt:#12403f;--felt2:#0b2c2c;--ivory:#f6efe0;--brass:#d9a441;--ink:#1c1a17}
+:root{--felt:#1d0e0b;--felt2:#0b0b0b;--ivory:#f6efe0;--brass:#d9a441;--ink:#1c1a17}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--felt2);color:var(--ivory);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{max-width:560px;margin:auto;padding:env(safe-area-inset-top) 10px calc(env(safe-area-inset-bottom) + 14px)}
 h1{font:700 2.4rem/1.1 Georgia,serif;margin:28px 0 6px;letter-spacing:.02em}
 p.s{margin:0 0 18px;opacity:.75}
 .card{background:var(--felt);border-radius:14px;padding:10px;margin:8px 0}
-button{font:inherit;border:0;border-radius:12px;padding:13px 14px;background:#1d5a58;color:var(--ivory);width:100%;margin:4px 0}
-button.pri{background:var(--brass);color:var(--ink);font-weight:700}
+button{font:inherit;border:0;border-radius:12px;padding:13px 14px;background:linear-gradient(#45180f,#2c100b);box-shadow:inset 0 0 0 1px #ffd40030;color:var(--ivory);width:100%;margin:4px 0}
+button.pri{background:linear-gradient(90deg,#ffd400,#ff9a00);box-shadow:none;color:var(--ink);font-weight:700}
 button.alt{background:transparent;border:1px solid #ffffff44}
 button:disabled{opacity:.4}
 .row{display:flex;gap:8px}
@@ -49,30 +49,33 @@ h1{font:700 3rem/1.05 Georgia,serif;margin:6px 0 4px;letter-spacing:.04em}
 .logo{display:grid;grid-template-columns:repeat(2,24px);gap:5px;margin-top:34px}
 .logo i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 -4px 0 #0003,0 2px 6px #0005}
 #menu button.big,#home button.big,#menu2 button.big{padding:18px 14px;font-size:1.05rem;margin:7px 0;border:1px solid #ffffff14}
-#menu .card,#home .card,#menu2 .card{border:1px solid #ffffff14;background:#12403fcc}
+#menu .card,#home .card,#menu2 .card{border:1px solid #ffd40026;background:#1d0e0bd9}
 .h2{font-size:2.1rem;margin-top:30px}
+#custom button.chp{flex:1;width:auto;padding:16px 6px;font-size:1.2rem;font-weight:700}
+#custom button.chp.on{background:linear-gradient(90deg,#ffd400,#ff9a00);box-shadow:none;color:var(--ink)}
+.sumc{text-align:center;line-height:1.6;padding:14px}.sumc b{color:#ffd400}.seatsx{font-size:2rem;letter-spacing:.15em;margin-bottom:4px}.sumc .hint{font-size:.82rem;opacity:.7;margin-top:4px}
 .lab{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
 .foot{margin:26px 0 8px;text-align:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
 #game{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;background:transparent;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #stage{display:flex;justify-content:center}
-#pickbox,#edobox{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);z-index:6;background:#0b2c2cf2;border:1px solid #ffffff22;border-radius:16px;padding:12px;display:none}
+#pickbox,#edobox{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);z-index:6;background:#140807f2;border:1px solid #ffffff22;border-radius:16px;padding:12px;display:none}
 #pickbox .row button{padding:12px 0;font-size:1.1rem}
 .pt{text-align:center;margin-bottom:8px;font-weight:700}
 .pwb{display:flex;flex-direction:column;align-items:center;gap:1px}
 .pwb svg{width:26px;height:26px}
-input{font:inherit;width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff33;background:#0b2c2c;color:#f6efe0;margin:8px 0}
-#welcome{position:fixed;inset:0;z-index:30;display:flex;overflow-y:auto;background:radial-gradient(circle,#1d5a58,#06191a);text-align:center;padding:30px}
+input{font:inherit;width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff33;background:#140807;color:#f6efe0;margin:8px 0}
+#welcome{position:fixed;inset:0;z-index:30;display:flex;overflow-y:auto;background:radial-gradient(circle,#4a120d,#050505);text-align:center;padding:30px}
 .wn{font:700 2.4rem Georgia,serif;color:#ffd400}
 .wc{max-width:520px;width:100%;margin:auto}
 .wm{font-size:1.2rem;line-height:1.5;margin:14px 0;font-style:italic;overflow-wrap:anywhere}
 .wt{margin-top:26px;font-size:.8rem;opacity:.6}
-.wb{margin-top:14px;font-weight:700;color:#7be0a0}
-#help{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(circle at 50% -10%,#1d5a58,#0b2c2c 55%);padding:env(safe-area-inset-top) 14px 24px}
+.wb{margin-top:14px;font-weight:700;color:#ffd400}
+#help{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(circle at 50% -10%,#5c1510,#0b0b0b 62%);padding:env(safe-area-inset-top) 14px 24px}
 #help>*{max-width:560px;margin-left:auto;margin-right:auto}
 .hbar{padding-top:10px}.hbar button{width:auto;padding:8px 16px}
 .hh{font-size:2rem;margin:10px auto}
-details{background:#12403fcc;border:1px solid #ffffff14;border-radius:14px;padding:10px 14px;margin:8px auto}
-summary{font-weight:700;cursor:pointer}
+details{background:#1d0e0bd9;border:1px solid #ffffff14;border-radius:14px;padding:10px 14px;margin:8px auto}
+summary{font-weight:700;cursor:pointer;color:#ffd400}
 #legl .lg,#sdl .lg{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14}
 #legl .lg b{min-width:3.2em;color:#ffd400}
 details ul{padding-left:18px;line-height:1.45;font-size:.92rem}
@@ -92,14 +95,14 @@ details ul{padding-left:18px;line-height:1.45;font-size:.92rem}
 @keyframes rise{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-25vh) rotate(360deg)}}
 #pw.row{gap:5px}
 #ntoast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;background:#000d;color:#fff;padding:8px 14px;border-radius:14px;font-size:.85rem;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:88%}
-#shop{position:fixed;inset:0;z-index:21;overflow:auto;background:radial-gradient(circle at 50% -10%,#1d5a58,#0b2c2c 55%);padding:env(safe-area-inset-top) 14px 24px}
+#shop{position:fixed;inset:0;z-index:21;overflow:auto;background:radial-gradient(circle at 50% -10%,#5c1510,#0b0b0b 62%);padding:env(safe-area-inset-top) 14px 24px}
 #shop .card{margin-left:auto;margin-right:auto}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #shop>*{max-width:560px;margin-left:auto;margin-right:auto}
-.offer{background:#12403fcc;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;margin:10px auto}
+.offer{background:#1d0e0bd9;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;margin:10px auto}
 .offer.best{border-color:#ffd400}
 .offer h3{margin:0 0 4px;font-size:1.05rem}.offer p{margin:0 0 10px;font-size:.88rem;opacity:.85}
-textarea{font:inherit;width:100%;padding:10px;border-radius:12px;border:1px solid #ffffff33;background:#0b2c2c;color:#f6efe0;margin:6px 0}
+textarea{font:inherit;width:100%;padding:10px;border-radius:12px;border:1px solid #ffffff33;background:#140807;color:#f6efe0;margin:6px 0}
 html,body{overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -169,9 +172,17 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <h1 class="h2">Mode classique</h1><p class="s">Chacun joue une couleur</p>
 <button class="pri big" id="mA" onclick="aventure()"></button>
 <button class="big" onclick="rapide()">Partie rapide contre l’IA</button>
-<div class="card"><div class="lab">Mode amis · même téléphone</div><div class="row"><button onclick="amis(2)">2 joueurs</button><button onclick="amis(3)">3 joueurs</button><button onclick="amis(4)">4 joueurs</button></div></div>
-<div class="card"><div class="lab">Amis + IA · même téléphone</div><div class="row"><button onclick="amisIA(2,3)">2 amis<br>+ 1 IA</button><button onclick="amisIA(2,4)">2 amis<br>+ 2 IA</button><button onclick="amisIA(3,4)">3 amis<br>+ 1 IA</button></div></div>
+<button class="big" onclick="openCustom()">Partie personnalisée<br><small style="opacity:.7;font-weight:400">Amis, IA, ou toi seul contre les IA</small></button>
 <button class="alt big" onclick="showMenu()">← Retour</button>
+</div>
+
+<div id="custom" hidden>
+<h1 class="h2">Partie personnalisée</h1><p class="s">Sur le même téléphone, sans connexion</p>
+<div class="card"><div class="lab">Nombre de joueurs</div><div class="row" id="cu-n"></div></div>
+<div class="card"><div class="lab">Dont joués par l’IA</div><div class="row" id="cu-i"></div></div>
+<div class="card sumc" id="cu-s"></div>
+<button class="pri big" onclick="customGo()">Continuer</button>
+<button class="alt big" onclick="showMenu('classic')">← Retour</button>
 </div>
 
 <div id="menu2" hidden>
@@ -217,7 +228,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <li>Shōkan (100 Mawaba) : avant de lancer, tu choisis les deux dés que tu veux jouer.</li>
 <li>Kaiki (100 Mawaba) : quand un adversaire va gagner, son bouton s’allume dans la barre des pouvoirs. Si tu le touches, la victoire est annulée : la partie revient exactement à la situation d’avant son dernier lancer, c’est à toi de jouer, puis la partie reprend dans l’ordre normal. Sinon, touche Annuler.</li></ul></details>
 <details><summary>Modes et Mawaba</summary><ul>
-<li>Aventure : 10 niveaux, avec un boss de plus en plus fort (connexion Internet requise). Partie rapide : un match contre l’IA, sans connexion. Mode amis : 2 à 4 joueurs sur le même téléphone, sans connexion.</li>
+<li>Aventure : 10 niveaux, avec un boss de plus en plus fort (connexion Internet requise). Partie rapide : un match contre l’IA, sans connexion. Partie personnalisée : 2 à 4 joueurs sur le même téléphone, avec ou sans IA (tu peux aussi jouer seul contre 1 à 3 IA), sans connexion.</li>
 <li>Double challenge (menu à part : entre amis, match rapide ou boss) : chaque joueur contrôle deux couleurs opposées (Rouge + Jaune, ou Vert + Bleu). À chaque lancer, chaque dé peut servir à n’importe lequel de tes 8 pions. La partie s’arrête dès que les 4 pions d’une même couleur sont arrivés. Si tu fais arriver en même temps, avec tes deux dés, les derniers pions de tes deux couleurs, c’est une double victoire. Un pion qui s’arrête sur un pion d’une autre couleur du même joueur le capture : ce pion retourne directement dans sa propre base, sans prison et sans Mawaba.</li>
 <li>Les Mawaba sont la monnaie du jeu : 10 par capture et 30 par boss battu. Contre l’IA, ton solde est conservé d’une partie à l’autre. Elles n’ont aucune valeur réelle.</li></ul></details>
 <details id="legd" ontoggle="if(this.open)legendsLoad()"><summary>Légendes</summary><p style="font-size:.9rem">Les joueurs qui ont battu le boss du niveau 10. Le nombre devant le nom, c’est le nombre de victoires.</p><div id="legl"></div></details>
@@ -755,7 +766,7 @@ function resume(){const s=savedGame();if(!s)return;const go=()=>startGame(s.cfg,
 let SU=null;
 function setup(mode,n){SU={mode,seats:Array.from({length:n},(_,i)=>i),h:mode=='amisia'?AMISIA.h:0};drawSetup();hideMenus();$('#setup').hidden=false}
 function drawSetup(){
- $('#rows').innerHTML=SU.seats.map((s,k)=>`<div class="card"><div>${SU.mode=='amis'?esc(NAMES[k]||'Joueur '+(k+1)):SU.mode=='amisia'?(k<SU.h?esc(NAMES[k]||'Joueur '+(k+1)):'🤖 IA '+(k-SU.h+1)+' : choisis sa couleur'):SU.mode=='double'?esc(NAMES[0]||NAME)+' choisit sa couleur':'Ta couleur'}</div><div class="row">${COL.map((c,i)=>`<button onclick="chooseColor(${k},${i})" style="height:92px;padding:0;min-width:0;background:${i==s?c+'66':'#0003'};border:3px solid ${i==s?c:'transparent'}">${figSVG(i)}</button>`).join('')}</div></div>`).join('')+(['double','rapided','avd'].includes(SU.mode)?`<p class="s">${esc(NAMES[0]||NAME)} joue ${CN[SU.seats[0]]} et ${CN[(SU.seats[0]+2)%4]}. ${SU.mode=='double'?esc(NAMES[1]||'Joueur 2'):'L’IA'} joue ${CN[(SU.seats[0]+1)%4]} et ${CN[(SU.seats[0]+3)%4]}.</p>`:'');
+ $('#rows').innerHTML=SU.seats.map((s,k)=>`<div class="card"><div>${SU.mode=='amis'?esc(NAMES[k]||'Joueur '+(k+1)):SU.mode=='amisia'?(k<SU.h?esc(SU.h==1?'Ta couleur':(NAMES[k]||'Joueur '+(k+1))):'🤖 IA '+(k-SU.h+1)+' : choisis sa couleur'):SU.mode=='double'?esc(NAMES[0]||NAME)+' choisit sa couleur':'Ta couleur'}</div><div class="row">${COL.map((c,i)=>`<button onclick="chooseColor(${k},${i})" style="height:92px;padding:0;min-width:0;background:${i==s?c+'66':'#0003'};border:3px solid ${i==s?c:'transparent'}">${figSVG(i)}</button>`).join('')}</div></div>`).join('')+(['double','rapided','avd'].includes(SU.mode)?`<p class="s">${esc(NAMES[0]||NAME)} joue ${CN[SU.seats[0]]} et ${CN[(SU.seats[0]+2)%4]}. ${SU.mode=='double'?esc(NAMES[1]||'Joueur 2'):'L’IA'} joue ${CN[(SU.seats[0]+1)%4]} et ${CN[(SU.seats[0]+3)%4]}.</p>`:'');
 }
 function chooseColor(k,c){const m=SU.seats.indexOf(c);if(m>=0&&m!=k)SU.seats[m]=SU.seats[k];SU.seats[k]=c;drawSetup()}
 function go(){$('#setup').hidden=true;launch(SU.mode,SU.seats)}
@@ -763,7 +774,7 @@ function launch(mode,seats){
  let cfg;const opt={mode,seats};
  if(mode=='double'){const s0=seats[0];cfg=[{nom:NAMES[0]||NAME,seats:[s0,(s0+2)%4]},{nom:NAMES[1]||'Joueur 2',seats:[(s0+1)%4,(s0+3)%4]}]}
  else if(mode=='amis')cfg=seats.map((s,k)=>({nom:NAMES[k]||(k?'Joueur '+(k+1):NAME),seat:s}));
- else if(mode=='amisia'){const h=AMISIA.h;opt.h=h;cfg=seats.map((s,k)=>k<h?{nom:NAMES[k]||(k?'Joueur '+(k+1):NAME),seat:s}:{nom:'IA '+(k-h+1),seat:s,ia:1,niv:5})}
+ else if(mode=='amisia'){const h=AMISIA.h;opt.h=h;if(h==1){opt.coins=load().coins;opt.wallet=1}cfg=seats.map((s,k)=>k<h?{nom:NAMES[k]||(k?'Joueur '+(k+1):NAME),seat:s}:{nom:'IA '+(k-h+1),seat:s,ia:1,niv:5})}
  else{
   const d=load(),h=seats[0],av=mode=='av'||mode=='avd',dbl=mode=='avd'||mode=='rapided';
   const lv=av?(dbl?(d.niveau2||1):d.niveau):5,bn=av?'Boss niv.'+lv:'IA';
@@ -868,7 +879,7 @@ const EDO_COST=100;
 const POW=[['Hirameki',10,'#f0c23b','<path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>'],
  ['Yūrei',30,'#9ad0ff','<path d="M5 21V11a7 7 0 0 1 14 0v10l-2.3-1.9L14.3 21 12 19.1 9.7 21l-2.4-1.9L5 21z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor"/><circle cx="14.5" cy="11" r=".9" fill="currentColor"/>'],
  ['Modori',50,'#ff8a5c','<path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4"/>'],
- ['Shōkan',100,'#7be0a0','<rect x="2.5" y="10" width="10" height="10" rx="2.2"/><rect x="11.5" y="3.5" width="10" height="10" rx="2.2"/><circle cx="7.5" cy="15" r=".9" fill="currentColor"/><circle cx="14" cy="6" r=".9" fill="currentColor"/><circle cx="19" cy="11" r=".9" fill="currentColor"/>'],
+ ['Shōkan',100,'#ffd400','<rect x="2.5" y="10" width="10" height="10" rx="2.2"/><rect x="11.5" y="3.5" width="10" height="10" rx="2.2"/><circle cx="7.5" cy="15" r=".9" fill="currentColor"/><circle cx="14" cy="6" r=".9" fill="currentColor"/><circle cx="19" cy="11" r=".9" fill="currentColor"/>'],
  ['Kaiki',EDO_COST,'#b58cff','<path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.7A7 7 0 0 0 12 3z"/><circle cx="9.5" cy="11" r="1.2" fill="currentColor"/><circle cx="14.5" cy="11" r="1.2" fill="currentColor"/><path d="M10 19v2M14 19v2M12 15.5v1.5"/>']];
 const CN=['Rouge','Vert','Jaune','Bleu'];
 function pickOpen(){G.pk=[0,0];pickDraw();$('#pickbox').style.display='block'}
@@ -909,7 +920,18 @@ function closeHelp(){$('#help').hidden=true}
 /* ---------- Noms des amis, Légendes, fond animé ---------- */
 let NAMES=[],ASK={k:2,n:2};
 function amis(n){NAMES=[NAME];askName(2,n)}
-let AMISIA={h:2,t:3};
+let AMISIA={h:2,t:3},CU={t:3,ia:1};
+function openCustom(){hideMenus();drawCustom();$('#custom').hidden=false}
+function drawCustom(){
+ const mk=(arr,sel,fn)=>arr.map(v=>`<button class="chp${v==sel?' on':''}" onclick="${fn}(${v})">${v}</button>`).join('');
+ $('#cu-n').innerHTML=mk([2,3,4],CU.t,'cuT');
+ $('#cu-i').innerHTML=mk(Array.from({length:CU.t},(_,i)=>i),CU.ia,'cuI');
+ const h=CU.t-CU.ia;
+ $('#cu-s').innerHTML=`<div class="seatsx">${'👤'.repeat(h)}${'🤖'.repeat(CU.ia)}</div><div><b>${h} joueur${h>1?'s':''}</b> + <b>${CU.ia} IA</b></div>`+(h==1?'<div class="hint">Tu joues seul contre l’IA : tes Mawaba gagnés sont conservés.</div>':'<div class="hint">Chacun entre son prénom puis choisit sa couleur.</div>');
+}
+function cuT(v){CU.t=v;if(CU.ia>=v)CU.ia=v-1;drawCustom()}
+function cuI(v){CU.ia=v;drawCustom()}
+function customGo(){const h=CU.t-CU.ia;AMISIA={h,t:CU.t};NAMES=[NAME];$('#custom').hidden=true;if(h>1)askName(2,h,'amisia');else setup('amisia',CU.t)}
 function amisIA(h,t){AMISIA={h,t};NAMES=[NAME];askName(2,h,'amisia')}
 function dbl(){NAMES=[NAME];askName(2,2,'double')}
 function askName(k,n,mode){
@@ -1007,7 +1029,7 @@ function edoUse(k){
 }
 
 /* ---------- Menus, Kaiki dans la barre, musique de fond ---------- */
-function hideMenus(){['#home','#menu','#menu2'].forEach(x=>{$(x).hidden=true})}
+function hideMenus(){['#home','#menu','#menu2','#custom'].forEach(x=>{$(x).hidden=true})}
 function showMenu(w){
  const d=load();
  avLabels();checkNet().then(avLabels);
@@ -1070,7 +1092,7 @@ function avLabels(){
 }
 async function needNet(go){
  if(await checkNet())return go();
- avLabels();ntoast('Les boss demandent une connexion Internet. Le match rapide et le mode amis marchent sans connexion.');
+ avLabels();ntoast('Les boss demandent une connexion Internet. Le match rapide et la partie personnalisée marchent sans connexion.');
 }
 function aventure(){needNet(()=>setup('av',1))}
 function aventureD(){needNet(()=>setup('avd',1))}
