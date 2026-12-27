@@ -28,7 +28,9 @@ button:disabled{opacity:.4}
 #pw button{padding:9px 1px;font-size:.64rem;line-height:1.3}
 .hand{fill:none;stroke:#d9a441;stroke-width:5;pointer-events:none}
 .hand.ready{animation:pulse 1s ease-in-out infinite}
-.pc{cursor:pointer;filter:drop-shadow(0 2px 2px #0007)}
+.pc{cursor:pointer}
+#bd{will-change:transform;transform:translateZ(0)}
+#toast,#banner{will-change:opacity}
 .pc.mv .bd{stroke:#fff;stroke-width:5;animation:glow .7s ease-in-out infinite alternate}
 .pc.sel .bd{stroke:#d9a441;stroke-width:6}
 .pc.best .bd{stroke:#d9a441}
@@ -168,6 +170,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <button class="pri big" id="mA" onclick="aventure()"></button>
 <button class="big" onclick="rapide()">Partie rapide contre l’IA</button>
 <div class="card"><div class="lab">Mode amis · même téléphone</div><div class="row"><button onclick="amis(2)">2 joueurs</button><button onclick="amis(3)">3 joueurs</button><button onclick="amis(4)">4 joueurs</button></div></div>
+<div class="card"><div class="lab">Amis + IA · même téléphone</div><div class="row"><button onclick="amisIA(2,3)">2 amis<br>+ 1 IA</button><button onclick="amisIA(2,4)">2 amis<br>+ 2 IA</button><button onclick="amisIA(3,4)">3 amis<br>+ 1 IA</button></div></div>
 <button class="alt big" onclick="showMenu()">← Retour</button>
 </div>
 
@@ -427,7 +430,7 @@ function buildBoard(){
  const sv=$('#bd');sv.innerHTML=boardSVG();sv.classList.add('nt');
  G.js.forEach((j,k)=>j.pions.forEach((p,i)=>{
   const g=document.createElementNS(NS,'g');g.setAttribute('class','pc');
-  g.innerHTML=figBody(p.j);
+  g.innerHTML='<ellipse cx="0" cy="18.5" rx="12" ry="3.6" fill="#0007"/>'+figBody(p.j);
   g.onclick=()=>pick(k,i);sv.append(g);p.el=g;
  }));
  initDice(sv);
@@ -455,9 +458,10 @@ function layout(){
  for(const k in cells)cells[k].sort((a,b)=>a._s-b._s).forEach((p,r)=>{p._r=r});
  items.forEach(([p,x,y])=>{
   if(!p.base&&p._r>0){x+=p._r*.2;y-=p._r*.2}
-  p.el.style.transform=`translate(${x*40}px,${y*40}px)`;
-  p.el.style.opacity=p.inv>0?.4:1;
-  p.el.classList.toggle('pr',p.prison);const ci=p.el.firstChild;ci.style.fill=p.prison?'#8d8d8d':'';ci.style.stroke=p.prison?COL[p.j]:'';
+  const t=`translate(${x*40}px,${y*40}px)`,o=p.inv>0?.4:1,pr=p.prison;
+  if(p._t!==t){p._t=t;p.el.style.transform=t}
+  if(p._o!==o){p._o=o;p.el.style.opacity=o}
+  if(p._pr!==pr){p._pr=pr;p.el.classList.toggle('pr',pr);const ci=p.el.querySelector('.bd');ci.style.fill=pr?'#8d8d8d':'';ci.style.stroke=pr?COL[p.j]:''}
  });
 }
 let tt;
@@ -483,7 +487,7 @@ function beginTurn(){
  G.n++;G.rej=0;
  const j=cur();
  j.pions.forEach(p=>{if(p.inv>0)p.inv--});
- log(`Au tour de ${j.nom}`);
+ G.logs.push(`Au tour de ${j.nom}`);
  next(j.ia);
 }
 function afterRoll(){
@@ -503,7 +507,7 @@ function endTurn(){G.tour=(G.tour+1)%G.js.length;beginTurn()}
 /* ---------- Dés sur le plateau ---------- */
 const PIPS={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
 function drawDie(g,v,x,y,a=0,s=1){
- g.innerHTML='<rect x="-38" y="-38" width="76" height="76" fill="transparent"/><rect x="-23" y="-23" width="46" height="46" rx="9" fill="#f6efe0" stroke="#1c1a17" stroke-width="1.5"/>'+PIPS[v].map(([px,py])=>`<circle cx="${px*11}" cy="${py*11}" r="4.4" fill="#1c1a17"/>`).join('');
+ if(g._v!==v){g._v=v;g.innerHTML='<rect x="-38" y="-38" width="76" height="76" fill="transparent"/><rect x="-23" y="-23" width="46" height="46" rx="9" fill="#f6efe0" stroke="#1c1a17" stroke-width="1.5"/>'+PIPS[v].map(([px,py])=>`<circle cx="${px*11}" cy="${py*11}" r="4.4" fill="#1c1a17"/>`).join('')}
  g.setAttribute('transform',`translate(${x*40} ${y*40}) rotate(${a}) scale(${s})`);
 }
 
@@ -632,8 +636,9 @@ function render(){
  const j=cur(),on=!j.ia&&(G.phase=='roll'||G.phase=='choose');
  const hw=G.opt&&G.opt.wallet?G.js.find(x=>!x.ia):null;const cj0=G.phase=='edo'&&G.edoEl&&G.edoEl.length?G.js[G.edoEl[0]]:(hw||j);
  const en=k=>k==4?!!(G.phase=='edo'&&G.edoEl&&G.edoEl.length==1):on&&(can(j,k)||(k==1&&G.mode=='invis'))&&(k!=3||G.phase=='roll');
- $('#pw').innerHTML=POW.map(([t,c,col,ic],k)=>`<button class="alt pwb" ${en(k)?'':'disabled'} onclick="power(${k})"><svg viewBox="0 0 24 24" style="color:${col}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${t}</span><small>${cj0.inv&&cj0.inv[k]>0?'×'+cj0.inv[k]:c+' Mawaba'}</small></button>`).join('');
- const cj=cj0;$('#coins').textContent=`${cj.nom} · ${cj.coins} Mawaba`;persistWallet();
+ const pwh=POW.map(([t,c,col,ic],k)=>`<button class="alt pwb" ${en(k)?'':'disabled'} onclick="power(${k})"><svg viewBox="0 0 24 24" style="color:${col}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${t}</span><small>${cj0.inv&&cj0.inv[k]>0?'×'+cj0.inv[k]:c+' Mawaba'}</small></button>`).join('');
+ if(pwh!==window.__pwh){window.__pwh=pwh;$('#pw').innerHTML=pwh}
+ const cj=cj0,ctx=`${cj.nom} · ${cj.coins} Mawaba`;if(ctx!==window.__ctx){window.__ctx=ctx;$('#coins').textContent=ctx}persistWallet();
 }
 /* Les Mawaba sont enregistrés à chaque changement (capture, pouvoir, achat) et quand l'appli passe en arrière-plan */
 function persistWallet(){
@@ -671,7 +676,7 @@ function finish(w){
   else{d.coins=ce;m+=' Réessaie ce niveau.'}
   save(d);
  }else if(G.opt.wallet){const d=load(),h=G.js.find(x=>!x.ia);d.coins=h.coins;d.inv=h.inv.slice();save(d);m+=` Solde conservé : ${h.coins} Mawaba.`}
- banner(G.opt.mode=='amis'?`Félicitations, ${CN[w.id]} !`:G.opt.mode=='double'?`Félicitations, ${w.nom} ! `+m:(w.ia?'':'Félicitations ! ')+m,w.ia?3000:4200);
+ banner(G.opt.mode=='amis'?`Félicitations, ${CN[w.id]} !`:G.opt.mode=='amisia'&&!w.ia?`Félicitations, ${w.nom} !`:G.opt.mode=='double'?`Félicitations, ${w.nom} ! `+m:(w.ia?'':'Félicitations ! ')+m,w.ia?3000:4200);
  const g0=G,fin=()=>{if(G===g0)act(btn(G.opt.av?(w.ia?'Réessayer':'Niveau suivant'):'Rejouer',()=>G.opt.av?needNet(()=>launch(G.opt.dbl?'avd':'av',G.opt.seats)):startGame(G.cfg,G.opt),'pri'),btn('Menu',showMenu,'alt'))};
  if(w.ia){defeat();fin()}else{celebrate();setTimeout(fin,4300)}
 }
@@ -748,9 +753,9 @@ function clearGame(){try{localStorage.removeItem(GK)}catch(e){}}
 function savedGame(){try{return JSON.parse(localStorage.getItem(GK))}catch(e){return null}}
 function resume(){const s=savedGame();if(!s)return;const go=()=>startGame(s.cfg,s.opt,s);if(s.opt&&s.opt.av)needNet(go);else go()}
 let SU=null;
-function setup(mode,n){SU={mode,seats:Array.from({length:n},(_,i)=>i)};drawSetup();hideMenus();$('#setup').hidden=false}
+function setup(mode,n){SU={mode,seats:Array.from({length:n},(_,i)=>i),h:mode=='amisia'?AMISIA.h:0};drawSetup();hideMenus();$('#setup').hidden=false}
 function drawSetup(){
- $('#rows').innerHTML=SU.seats.map((s,k)=>`<div class="card"><div>${SU.mode=='amis'?esc(NAMES[k]||'Joueur '+(k+1)):SU.mode=='double'?esc(NAMES[0]||NAME)+' choisit sa couleur':'Ta couleur'}</div><div class="row">${COL.map((c,i)=>`<button onclick="chooseColor(${k},${i})" style="height:92px;background:${i==s?c+'66':'#0003'};border:3px solid ${i==s?c:'transparent'}">${figSVG(i)}</button>`).join('')}</div></div>`).join('')+(['double','rapided','avd'].includes(SU.mode)?`<p class="s">${esc(NAMES[0]||NAME)} joue ${CN[SU.seats[0]]} et ${CN[(SU.seats[0]+2)%4]}. ${SU.mode=='double'?esc(NAMES[1]||'Joueur 2'):'L’IA'} joue ${CN[(SU.seats[0]+1)%4]} et ${CN[(SU.seats[0]+3)%4]}.</p>`:'');
+ $('#rows').innerHTML=SU.seats.map((s,k)=>`<div class="card"><div>${SU.mode=='amis'?esc(NAMES[k]||'Joueur '+(k+1)):SU.mode=='amisia'?(k<SU.h?esc(NAMES[k]||'Joueur '+(k+1)):'🤖 IA '+(k-SU.h+1)+' : choisis sa couleur'):SU.mode=='double'?esc(NAMES[0]||NAME)+' choisit sa couleur':'Ta couleur'}</div><div class="row">${COL.map((c,i)=>`<button onclick="chooseColor(${k},${i})" style="height:92px;padding:0;min-width:0;background:${i==s?c+'66':'#0003'};border:3px solid ${i==s?c:'transparent'}">${figSVG(i)}</button>`).join('')}</div></div>`).join('')+(['double','rapided','avd'].includes(SU.mode)?`<p class="s">${esc(NAMES[0]||NAME)} joue ${CN[SU.seats[0]]} et ${CN[(SU.seats[0]+2)%4]}. ${SU.mode=='double'?esc(NAMES[1]||'Joueur 2'):'L’IA'} joue ${CN[(SU.seats[0]+1)%4]} et ${CN[(SU.seats[0]+3)%4]}.</p>`:'');
 }
 function chooseColor(k,c){const m=SU.seats.indexOf(c);if(m>=0&&m!=k)SU.seats[m]=SU.seats[k];SU.seats[k]=c;drawSetup()}
 function go(){$('#setup').hidden=true;launch(SU.mode,SU.seats)}
@@ -758,6 +763,7 @@ function launch(mode,seats){
  let cfg;const opt={mode,seats};
  if(mode=='double'){const s0=seats[0];cfg=[{nom:NAMES[0]||NAME,seats:[s0,(s0+2)%4]},{nom:NAMES[1]||'Joueur 2',seats:[(s0+1)%4,(s0+3)%4]}]}
  else if(mode=='amis')cfg=seats.map((s,k)=>({nom:NAMES[k]||(k?'Joueur '+(k+1):NAME),seat:s}));
+ else if(mode=='amisia'){const h=AMISIA.h;opt.h=h;cfg=seats.map((s,k)=>k<h?{nom:NAMES[k]||(k?'Joueur '+(k+1):NAME),seat:s}:{nom:'IA '+(k-h+1),seat:s,ia:1,niv:5})}
  else{
   const d=load(),h=seats[0],av=mode=='av'||mode=='avd',dbl=mode=='avd'||mode=='rapided';
   const lv=av?(dbl?(d.niveau2||1):d.niveau):5,bn=av?'Boss niv.'+lv:'IA';
@@ -903,6 +909,8 @@ function closeHelp(){$('#help').hidden=true}
 /* ---------- Noms des amis, Légendes, fond animé ---------- */
 let NAMES=[],ASK={k:2,n:2};
 function amis(n){NAMES=[NAME];askName(2,n)}
+let AMISIA={h:2,t:3};
+function amisIA(h,t){AMISIA={h,t};NAMES=[NAME];askName(2,h,'amisia')}
 function dbl(){NAMES=[NAME];askName(2,2,'double')}
 function askName(k,n,mode){
  ASK={k,n,mode};hideMenus();$('#askname').hidden=false;
@@ -911,7 +919,7 @@ function askName(k,n,mode){
 function askOk(v){
  v=((v===undefined?$('#an').value:v)||'').trim().slice(0,20)||'Joueur '+ASK.k;
  NAMES.push(v);$('#askname').hidden=true;
- if(ASK.k<ASK.n)askName(ASK.k+1,ASK.n,ASK.mode);else if(ASK.mode=='double')setup('double',1);else setup('amis',ASK.n);
+ if(ASK.k<ASK.n)askName(ASK.k+1,ASK.n,ASK.mode);else if(ASK.mode=='double')setup('double',1);else if(ASK.mode=='amisia')setup('amisia',AMISIA.t);else setup('amis',ASK.n);
 }
 const LEGENDS_URL='https://legends.samstechrevolution.workers.dev/';   // colle ici l'adresse de ton Worker Cloudflare (voir legends-worker.js)
 const LK='ludo_leg_pending',DK='ludo_dev',CK='ludo_leg_cache';
