@@ -165,7 +165,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <button class="pri big" onclick="showMenu('double')">Double challenge</button>
 <button class="big" onclick="openShop()">Boutique · Mawaba</button>
 <button class="big" onclick="showHelp()">Aide et règles</button>
-<div class="foot">Sam’s Tech House</div>
+<div class="foot">Sam’s Tech House · v2027.01.01</div>
 </div>
 
 <div id="menu" hidden>
@@ -201,6 +201,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <div class="card" id="shopbal"></div>
 <p class="s" style="margin:6px auto">Les achats sont ajoutés à ton solde personnel, utilisé dans les parties contre l’IA.</p>
 <div id="shopmsg" style="text-align:center;color:#ffd400;min-height:1.4em"></div>
+<div id="noads"></div>
 <div id="daily"></div>
 <div id="freead"></div>
 <div id="offers"></div>
@@ -256,7 +257,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <li>Ton prénom, ta progression, tes Mawaba et ta partie en cours sont enregistrés sur ton appareil. Seule exception : quand tu bats le boss du niveau 10, ton prénom et ton nombre de victoires sont envoyés au classement public des Légendes, visible par tous les joueurs. Le jeu propose des vidéos publicitaires récompensées facultatives et des achats intégrés. Les services concernés (par exemple Google AdMob et Google Play) peuvent traiter des données comme l’identifiant publicitaire de ton appareil, selon leurs propres politiques.</li>
 <li>Pour tout effacer, supprime les données de l’application ou du navigateur.</li>
 <li><a href="confidentialite.html" style="color:#ffd400">Politique de confidentialité complète</a> · <a href="conditions.html" style="color:#ffd400">Conditions complètes</a> · <a href="regles.html" style="color:#ffd400">Règles du jeu</a></li></ul></details>
-<div class="foot">Sam’s Tech House</div></div>
+<div class="foot">Sam’s Tech House · v2027.01.01</div></div>
 
 <div id="askname" hidden><h1 id="an-t"></h1><p class="s" id="an-s"></p><input id="an" maxlength="20" placeholder="Prénom" autocomplete="off"><button class="pri big" onclick="askOk()">Valider</button><button class="alt big" onclick="showMenu()">Annuler</button></div>
 
@@ -904,10 +905,11 @@ const SPECIAL={
  rose:{e:'🌹',t:`Bienvenue ma petite Louve, ce message est pour te dire merci pour toutes tes contributions, je n'oublie jamais mes dettes donc je les payerai sois en sûr mais en attendant reçois ces ${BONUS} Mawaba pour te faire plaisir avec ce jeu.`},
  francky:{e:'🦅',t:`Bienvenue à toi le seul grand frère que j'ai jamais vraiment ressenti à mes côtés, ce message est pour te dire merci pour toutes tes contributions, je n'oublie jamais mes dettes donc je les payerai sois en sûr mais en attendant reçois ces ${BONUS} Mawaba pour te faire plaisir avec ce jeu.`},
  kempatchi:{e:'👑',t:`Bienvenue Big Boss, ce message est pour te dire merci pour toutes tes contributions, je n'oublie jamais mes dettes donc je les payerai sois en sûr mais en attendant reçois ces ${BONUS} Mawaba pour te faire plaisir avec ce jeu.`},
- zia:{e:'👸',t:`Bienvenue à toi la Reine de Mon Royaume, la future mère de Freyja, ce message est pour te dire merci pour toutes tes contributions, et te dire qu'on va y arriver ensemble. Alors pour toi ces ${BONUS} Mawaba pour t'amuser bien dans ce jeu.`}};
+ zia:{e:'👸',t:`Bienvenue à toi la Reine de Mon Royaume, la future mère de Freyja, ce message est pour te dire merci pour toutes tes contributions, et te dire qu'on va y arriver ensemble. Alors pour toi ces ${BONUS} Mawaba pour t'amuser bien dans ce jeu.`},
+ floone:{e:'🤝',t:`Mr. Flo-One, merci pour ton soutien et ton aide depuis toujours. Tu es un boss et un ami cher. Qu'est-ce que je dis plutôt : tu es un frère, comme Sabo. Et j'espère que, contrairement à One Piece, notre trio finira par se reformer. Alors ce cadeau de Mawaba est pour te dire merci pour tout. Mais le vrai merci viendra après, quand le moment sera venu.`}};
 const nk=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function specialKey(n){const k=nk(n);if(k.startsWith('francky')||k.includes('caprio'))return'francky';return SPECIAL[k]?k:null}
+function specialKey(n){const k=nk(n);if(k.startsWith('francky')||k.includes('caprio'))return'francky';if(k.includes('floone'))return'floone';return SPECIAL[k]?k:null}
 function showName(){
  let v='';try{v=localStorage.getItem(NK)||''}catch(e){}
  if(v)NAME=v;
@@ -1005,10 +1007,11 @@ function nameOk(v){
  NAME=v;try{localStorage.setItem(NK,v)}catch(e){}
  const key=specialKey(v);$('#namebox').hidden=true;
  if(!key)return showMenu();
+ const amt=SPECIAL[key].b||BONUS;
  let first=false;
- try{const bk='ludo_bonus_'+key;if(!localStorage.getItem(bk)){localStorage.setItem(bk,'1');const d=load();d.coins+=BONUS;save(d);first=true}}catch(e){}
+ try{const bk='ludo_bonus_'+key;if(!localStorage.getItem(bk)){localStorage.setItem(bk,'1');const d=load();d.coins+=amt;save(d);first=true}}catch(e){}
  const sp=SPECIAL[key],w=$('#welcome');
- w.innerHTML=`<div class="wc"><div class="wn">${sp.e} ${esc(v)}</div><div class="wm">${esc(sp.t)}</div>${first?`<div class="wb">+${BONUS} Mawaba</div>`:'<div class="wt">Cadeau déjà reçu</div>'}<div class="wt">Touche pour continuer</div></div>`;
+ w.innerHTML=`<div class="wc"><div class="wn">${sp.e} ${esc(v)}</div><div class="wm">${esc(sp.t)}</div>${first?`<div class="wb">+${amt} Mawaba</div>`:'<div class="wt">Cadeau déjà reçu</div>'}<div class="wt">Touche pour continuer</div></div>`;
  w.hidden=false;
  let ok=false;setTimeout(()=>{ok=true},1500);
  const go=()=>{if(!w.hidden){w.hidden=true;showMenu()}};
@@ -1139,6 +1142,8 @@ const OFFERS=[
  {id:'mawaba_1000',t:'Coffre de Mawaba',m:1000,inv:[0,0,0,0,0],p:'9,99 €'},
  {id:'pack_eclaireur',t:'Pack Éclaireur',m:500,inv:[3,0,0,3,0],p:'6,99 €'},
  {id:'pack_maitre',t:'Pack Maître',m:2500,inv:[10,5,10,10,5],p:'19,99 €',best:1}];
+// Achat unique « Sans pub » (produit NON consommable dans Google Play) : récompenses du jour instantanées
+const NOADS={id:'no_ads',t:'Sans pub',p:'3,99 €'};
 const offerText=o=>[o.m+' Mawaba',...o.inv.map((v,i)=>v?`${v}× ${POW[i][0]}`:'')].filter(Boolean).join(' · ');
 function priceOf(o){try{const x=window.sams_pay&&window.sams_pay.price&&window.sams_pay.price(o.id);if(x)return x}catch(e){}return o.p}
 function shopMsg(t){$('#shopmsg').textContent=t}
@@ -1149,13 +1154,15 @@ function grant(o){
  if(G&&!G.over&&G.opt&&G.opt.wallet){const h=G.js.find(j=>!j.ia);h.coins+=o.m;h.inv=h.inv.map((v,i)=>v+(o.inv[i]||0));render()}
 }
 async function buy(id){
- const o=OFFERS.find(x=>x.id==id);if(!o)return;
+ const o=id==='no_ads'?NOADS:OFFERS.find(x=>x.id==id);if(!o)return;
  let ok=false;
  if(SHOP_TEST)ok=true;
  else if(typeof window!=='undefined'&&window.sams_pay&&window.sams_pay.buy){try{ok=!!(await window.sams_pay.buy(id))}catch(e){ok=false}}
  else return shopMsg('Les achats sont disponibles dans l’application Android (Google Play).');
  if(!ok)return shopMsg('Achat annulé ou non confirmé. Rien n’a été débité.');
- grant(o);shopMsg('Merci ! Ton achat a été ajouté.');drawShop();
+ if(id==='no_ads'){const d=load();d.noAds=1;save(d);shopMsg('Merci ! Plus de vidéos à regarder pour les récompenses du jour.')}
+ else{grant(o);shopMsg('Merci ! Ton achat a été ajouté.')}
+ drawShop();
 }
 function cks(t){let h=0x811c9dc5;t+='|sams-ludo-2026';for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function makeCode(){
@@ -1199,7 +1206,7 @@ function adOk(r){
 }
 async function watchDaily(i){
  if(dailyState(load()).done[i])return;
- if(!adOk(await ad()))return;
+ if(!load().noAds&&!adOk(await ad()))return;       // « Sans pub » : instantané
  const d=load();dailyState(d).done[i]=1;save(d);
  grant(DAILY[i]);shopMsg('Récompense reçue : '+DAILY[i].t);drawShop();
 }
@@ -1222,7 +1229,10 @@ function drawShop(){
  const live=G&&!G.over&&G.opt&&G.opt.wallet?G.js.find(j=>!j.ia):null,d=load(),ds=dailyState(d);
  const coins=live?live.coins:d.coins,inv=live?live.inv:(d.inv||[0,0,0,0,0]);
  $('#shopbal').innerHTML=`Ton solde : <b>${coins} Mawaba</b>`+(inv.some(v=>v>0)?'<br><span style="font-size:.9rem">'+inv.map((v,i)=>v>0?`${v}× ${POW[i][0]}`:'').filter(Boolean).join(' · ')+'</span>':'');
- $('#daily').innerHTML='<div class="card"><b>Récompenses du jour</b><div style="font-size:.82rem;opacity:.75;margin:2px 0 8px">Une vidéo par récompense. Elles reviennent chaque jour.</div><div class="dgrid">'+DAILY.map((r,i)=>`<button class="alt" ${ds.done[i]?'disabled':''} onclick="watchDaily(${i})">${ds.done[i]?'✓ ':'▶ '}${r.t}</button>`).join('')+'</div></div>';
+ $('#daily').innerHTML='<div class="card"><b>Récompenses du jour</b><div style="font-size:.82rem;opacity:.75;margin:2px 0 8px">'+(d.noAds?'Sans pub : un tap par récompense. Elles reviennent chaque jour.':'Une vidéo par récompense. Elles reviennent chaque jour.')+'</div><div class="dgrid">'+DAILY.map((r,i)=>`<button class="alt" ${ds.done[i]?'disabled':''} onclick="watchDaily(${i})">${ds.done[i]?'✓ ':'▶ '}${r.t}</button>`).join('')+'</div></div>';
+ $('#noads').innerHTML=d.noAds
+  ?'<div class="card">✅ <b>Sans pub activé</b><div style="font-size:.85rem;opacity:.8;margin-top:2px">Merci ! Les récompenses du jour sont instantanées.</div></div>'
+  :`<div class="card"><b>🚫 Sans pub</b><div style="font-size:.85rem;opacity:.8;margin:2px 0 8px">Aucune publicité imposée et récompenses du jour instantanées, sans vidéo. Achat unique.</div><button class="pri" onclick="buy('no_ads')">${priceOf(NOADS)} · Acheter</button></div>`;
  $('#freead').innerHTML='<div class="card"><button class="pri" onclick="watchFree()">▶ Regarder une vidéo · +50 Mawaba</button></div>';
  $('#offers').innerHTML=OFFERS.map(o=>{const n=ADS_PER[o.id],k=(d.adp&&d.adp[o.id])||0;return `<div class="offer${o.best?' best':''}"><h3>${o.t}</h3><p>${offerText(o)}</p><button class="pri" onclick="buy('${o.id}')">${priceOf(o)} · Acheter</button><button class="alt" onclick="watchOffer('${o.id}')">▶ ${n} vidéos (${k}/${n})</button></div>`}).join('');
 }
